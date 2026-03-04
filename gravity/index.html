@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRAVITY — Non-Custodial P2P Crypto Lending Aggregator</title>
+  <meta name="description" content="GRAVITY Protocol — Decentralized, non-custodial peer-to-peer crypto lending aggregator. Connect lenders and borrowers directly through smart contracts. No middlemen, no custody of funds." />
+  <meta name="keywords" content="crypto lending, P2P lending, DeFi, non-custodial, decentralized finance, blockchain, Ethereum, smart contracts" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="GRAVITY — Non-Custodial P2P Crypto Lending" />
+  <meta property="og:description" content="Decentralized P2P crypto lending aggregator. No middlemen, no custody. Pure gravitational pull between lenders and borrowers." />
+  <meta property="og:type" content="website" />
+
+  <!-- Favicon (inline SVG data URI from gravity icon) -->
+  <link rel="icon" type="image/svg+xml" href="../logos/gravity/gravity-icon.svg" />
+
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            space: {
+              900: '#0A0A0F',
+              800: '#12121A',
+              700: '#1A1A2E',
+              600: '#252540',
+            },
+            accent: {
+              violet: '#8B5CF6',
+              cyan: '#06B6D4',
+              pink: '#EC4899',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          animation: {
+            'glow-pulse': 'glow-pulse 3s ease-in-out infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'fade-in-up': 'fade-in-up 0.6s ease-out forwards',
+            'slide-in-right': 'slide-in-right 0.4s ease-out forwards',
+            'count-up': 'count-up 0.3s ease-out',
+          },
+        },
+      },
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- ethers.js v6 CDN (Web3) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-space-900 text-white font-sans min-h-screen antialiased">
+
+  <!-- Background gradient overlay -->
+  <div class="fixed inset-0 pointer-events-none z-0">
+    <div class="absolute top-0 left-1/4 w-[600px] h-[600px] bg-accent-violet/10 rounded-full blur-[150px]"></div>
+    <div class="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-accent-cyan/8 rounded-full blur-[150px]"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-accent-pink/5 rounded-full blur-[200px]"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo (SVG) -->
+        <a href="#/" class="flex items-center gap-3 group">
+          <img src="../logos/gravity/gravity-icon.svg" alt="Gravity" class="w-9 h-9 drop-shadow-lg" />
+          <span class="text-xl font-bold bg-gradient-to-r from-accent-violet to-accent-cyan bg-clip-text text-transparent tracking-wide">
+            GRAVITY
+          </span>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <div class="hidden md:flex items-center gap-1">
+          <a href="#/" class="nav-link" data-nav="/">Home</a>
+          <a href="#/board" class="nav-link" data-nav="/board">Loan Board</a>
+          <a href="#/create" class="nav-link" data-nav="/create">Create Offer</a>
+          <a href="#/dashboard" class="nav-link" data-nav="/dashboard">Dashboard</a>
+          <a href="#/info" class="nav-link" data-nav="/info">Info</a>
+        </div>
+
+        <!-- Wallet + Network -->
+        <div class="flex items-center gap-3">
+          <!-- Network indicator -->
+          <div id="networkIndicator" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs">
+            <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+            <span id="networkName" class="text-gray-300 font-medium">Sepolia</span>
+          </div>
+
+          <!-- Connect Wallet Button -->
+          <button id="connectWalletBtn" class="btn-gradient text-sm px-4 py-2">
+            <span class="flex items-center gap-1.5">
+              <i data-lucide="wallet" class="w-4 h-4"></i>
+              Connect Wallet
+            </span>
+          </button>
+
+          <!-- Mobile menu button -->
+          <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-white/5 transition-colors">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="md:hidden hidden border-t border-white/5">
+      <div class="px-4 py-3 space-y-1">
+        <a href="#/" class="mobile-nav-link" data-nav="/">Home</a>
+        <a href="#/board" class="mobile-nav-link" data-nav="/board">Loan Board</a>
+        <a href="#/create" class="mobile-nav-link" data-nav="/create">Create Offer</a>
+        <a href="#/dashboard" class="mobile-nav-link" data-nav="/dashboard">Dashboard</a>
+        <a href="#/info" class="mobile-nav-link" data-nav="/info">Info</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main id="app" class="relative z-10 pt-16 min-h-screen">
+    <!-- Pages render here -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-white/5 mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <!-- Brand -->
+        <div class="md:col-span-1">
+          <div class="flex items-center gap-3 mb-4">
+            <img src="../logos/gravity/gravity-icon.svg" alt="Gravity" class="w-9 h-9" />
+            <span class="text-xl font-bold bg-gradient-to-r from-accent-violet to-accent-cyan bg-clip-text text-transparent">GRAVITY</span>
+          </div>
+          <p class="text-sm text-gray-400 leading-relaxed mb-3">
+            Non-custodial P2P crypto lending aggregator. No middlemen, no custody of funds. Pure gravitational pull between lenders and borrowers.
+          </p>
+          <p class="text-xs text-gray-500 leading-relaxed">
+            GRAVITY is a decentralized protocol interface. It does not custody, control, or manage user funds at any point. All transactions are executed via audited smart contracts.
+          </p>
+        </div>
+
+        <!-- Platform -->
+        <div>
+          <h4 class="text-sm font-semibold text-white mb-3 uppercase tracking-wider">Platform</h4>
+          <ul class="space-y-2">
+            <li><a href="#/board" class="text-sm text-gray-400 hover:text-accent-violet transition-colors">Loan Board</a></li>
+            <li><a href="#/create" class="text-sm text-gray-400 hover:text-accent-violet transition-colors">Create Offer</a></li>
+            <li><a href="#/dashboard" class="text-sm text-gray-400 hover:text-accent-violet transition-colors">Dashboard</a></li>
+            <li><a href="#/info" class="text-sm text-gray-400 hover:text-accent-violet transition-colors">How It Works</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal -->
+        <div>
+          <h4 class="text-sm font-semibold text-white mb-3 uppercase tracking-wider">Legal</h4>
+          <ul class="space-y-2">
+            <li><a href="#/terms" class="text-sm text-gray-400 hover:text-accent-violet transition-colors">Terms of Service</a></li>
+            <li><a href="#/privacy" class="text-sm text-gray-400 hover:text-accent-violet transition-colors">Privacy Policy</a></li>
+            <li><a href="#/risk" class="text-sm text-gray-400 hover:text-accent-violet transition-colors">Risk Disclosure</a></li>
+          </ul>
+        </div>
+
+        <!-- Community -->
+        <div>
+          <h4 class="text-sm font-semibold text-white mb-3 uppercase tracking-wider">Community</h4>
+          <div class="flex gap-3 mb-4">
+            <a href="#" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors">
+              <i data-lucide="twitter" class="w-4 h-4 text-gray-400"></i>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors">
+              <i data-lucide="github" class="w-4 h-4 text-gray-400"></i>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors">
+              <i data-lucide="message-circle" class="w-4 h-4 text-gray-400"></i>
+            </a>
+          </div>
+          <div class="flex items-center gap-2 text-xs text-gray-500">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-green-400"></i>
+            <span>Smart contracts audited</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="border-t border-white/5 mt-8 pt-8">
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p class="text-xs text-gray-500">&copy; 2026 GRAVITY Protocol. All rights reserved.</p>
+          <div class="flex items-center gap-4">
+            <a href="#/terms" class="text-xs text-gray-500 hover:text-gray-300 transition-colors">Terms</a>
+            <a href="#/privacy" class="text-xs text-gray-500 hover:text-gray-300 transition-colors">Privacy</a>
+            <a href="#/risk" class="text-xs text-gray-500 hover:text-gray-300 transition-colors">Risk Disclosure</a>
+          </div>
+        </div>
+        <p class="text-center text-[10px] text-gray-600 mt-4 max-w-2xl mx-auto leading-relaxed">
+          GRAVITY Protocol is a non-custodial, decentralized aggregator interface for peer-to-peer crypto lending.
+          The protocol does not hold, manage, or control user funds. All lending and borrowing activities are facilitated
+          through self-executing smart contracts on the Ethereum blockchain. Use of this platform constitutes acceptance
+          of our Terms of Service. This is not financial advice. Cryptocurrency activities involve substantial risk of loss.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-6 right-6 z-[100] flex flex-col gap-3"></div>
+
+  <!-- Modal Container -->
+  <div id="modalContainer" class="fixed inset-0 z-[90] hidden"></div>
+
+  <!-- Scripts (load in order) -->
+  <script src="data.js"></script>
+  <script src="utils.js"></script>
+  <script src="web3.js"></script>
+  <script src="components.js"></script>
+  <script src="pages.js"></script>
+  <script src="legal.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

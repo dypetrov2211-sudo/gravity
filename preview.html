@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logo Preview — Gravity & Sigma</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'SF Pro Display', 'Inter', -apple-system, sans-serif;
+      background: #0a0a0a;
+      color: #fff;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 300;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #666;
+      margin-bottom: 60px;
+    }
+
+    .brand-section {
+      max-width: 1000px;
+      margin: 0 auto 80px;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #555;
+      margin-bottom: 30px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #1a1a1a;
+    }
+
+    .brand-title.gravity { color: #7C3AED; border-color: #7C3AED33; }
+    .brand-title.sigma { color: #10B981; border-color: #10B98133; }
+
+    .logo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .logo-card {
+      border-radius: 16px;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      transition: transform 0.2s;
+    }
+
+    .logo-card:hover { transform: scale(1.02); }
+
+    .logo-card.dark {
+      background: #111;
+      border: 1px solid #222;
+    }
+
+    .logo-card.light {
+      background: #f5f5f5;
+      border: 1px solid #e0e0e0;
+    }
+
+    .logo-card img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .logo-card .icon-preview img {
+      width: 120px;
+      height: 120px;
+    }
+
+    .logo-card .full-preview img {
+      max-width: 400px;
+    }
+
+    .logo-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .logo-card.dark .logo-label { color: #555; }
+    .logo-card.light .logo-label { color: #999; }
+
+    .logo-type {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .variant-row {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    /* Палитры */
+    .palette {
+      display: flex;
+      gap: 8px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+
+    .palette .swatch {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .palette .swatch::after {
+      content: attr(data-color);
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 9px;
+      color: #555;
+      white-space: nowrap;
+      letter-spacing: 0.5px;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, #222, transparent);
+      margin: 20px 0;
+      max-width: 1000px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    footer {
+      text-align: center;
+      color: #333;
+      font-size: 12px;
+      letter-spacing: 1px;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Logo Preview</h1>
+
+  <!-- ========== GRAVITY ========== -->
+  <div class="brand-section">
+    <div class="brand-title gravity">Gravity — Crypto Lending Platform</div>
+
+    <div class="logo-grid">
+      <!-- Полный лого — тёмный фон -->
+      <div class="logo-card dark">
+        <div class="logo-label">Full Logo — Dark</div>
+        <img src="logos/gravity/gravity-logo-full.svg" alt="Gravity Full Logo">
+      </div>
+
+      <!-- Полный лого — светлый фон -->
+      <div class="logo-card light">
+        <div class="logo-label">Full Logo — Light</div>
+        <img src="logos/gravity/gravity-logo-full.svg" alt="Gravity Full Logo Light">
+      </div>
+
+      <!-- Иконка — тёмный фон -->
+      <div class="logo-card dark">
+        <div class="logo-label">Icon — Dark</div>
+        <div class="icon-preview">
+          <img src="logos/gravity/gravity-icon.svg" alt="Gravity Icon">
+        </div>
+      </div>
+
+      <!-- Иконка — светлый фон -->
+      <div class="logo-card light">
+        <div class="logo-label">Icon — Light</div>
+        <div class="icon-preview">
+          <img src="logos/gravity/gravity-icon.svg" alt="Gravity Icon Light">
+        </div>
+      </div>
+    </div>
+
+    <!-- Палитра Gravity -->
+    <div class="palette">
+      <div class="swatch" style="background: #7C3AED;" data-color="#7C3AED"></div>
+      <div class="swatch" style="background: #6D28D9;" data-color="#6D28D9"></div>
+      <div class="swatch" style="background: #3B82F6;" data-color="#3B82F6"></div>
+      <div class="swatch" style="background: #93C5FD;" data-color="#93C5FD"></div>
+      <div class="swatch" style="background: #C4B5FD;" data-color="#C4B5FD"></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ========== SIGMA ========== -->
+  <div class="brand-section">
+    <div class="brand-title sigma">Sigma — Crypto Lending Platform</div>
+
+    <div class="logo-grid">
+      <!-- Полный лого — тёмный фон -->
+      <div class="logo-card dark">
+        <div class="logo-label">Full Logo — Dark</div>
+        <img src="logos/sigma/sigma-logo-full.svg" alt="Sigma Full Logo">
+      </div>
+
+      <!-- Полный лого — светлый фон -->
+      <div class="logo-card light">
+        <div class="logo-label">Full Logo — Light</div>
+        <img src="logos/sigma/sigma-logo-full.svg" alt="Sigma Full Logo Light">
+      </div>
+
+      <!-- Иконка — тёмный фон -->
+      <div class="logo-card dark">
+        <div class="logo-label">Icon — Dark</div>
+        <div class="icon-preview">
+          <img src="logos/sigma/sigma-icon.svg" alt="Sigma Icon">
+        </div>
+      </div>
+
+      <!-- Иконка — светлый фон -->
+      <div class="logo-card light">
+        <div class="logo-label">Icon — Light</div>
+        <div class="icon-preview">
+          <img src="logos/sigma/sigma-icon.svg" alt="Sigma Icon Light">
+        </div>
+      </div>
+    </div>
+
+    <!-- Палитра Sigma -->
+    <div class="palette">
+      <div class="swatch" style="background: #10B981;" data-color="#10B981"></div>
+      <div class="swatch" style="background: #059669;" data-color="#059669"></div>
+      <div class="swatch" style="background: #06B6D4;" data-color="#06B6D4"></div>
+      <div class="swatch" style="background: #67E8F9;" data-color="#67E8F9"></div>
+      <div class="swatch" style="background: #A7F3D0;" data-color="#A7F3D0"></div>
+    </div>
+  </div>
+
+  <footer>
+    SVG Logos — Scalable Vector Graphics — Pixel Perfect at Any Size
+  </footer>
+
+</body>
+</html>

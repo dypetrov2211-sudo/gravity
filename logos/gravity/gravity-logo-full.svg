@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" width="720" height="200">
+  <defs>
+    <linearGradient id="gravityGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+    <linearGradient id="orbitGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.3"/>
+      <stop offset="50%" stop-color="#3B82F6" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.3"/>
+    </linearGradient>
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- === ИКОНКА (слева) === -->
+  <g transform="translate(100, 100)">
+    <!-- Центральная сфера -->
+    <circle cx="0" cy="0" r="32" fill="url(#gravityGrad)"/>
+
+    <!-- Орбитальное кольцо 1 -->
+    <ellipse cx="0" cy="0" rx="72" ry="24"
+      fill="none" stroke="url(#orbitGrad)" stroke-width="3"
+      transform="rotate(-25)"/>
+
+    <!-- Орбитальное кольцо 2 -->
+    <ellipse cx="0" cy="0" rx="72" ry="24"
+      fill="none" stroke="url(#orbitGrad)" stroke-width="2" stroke-opacity="0.5"
+      transform="rotate(35)"/>
+
+    <!-- Сателлит -->
+    <circle cx="66" cy="-18" r="7" fill="#3B82F6"/>
+    <circle cx="66" cy="-18" r="4" fill="#93C5FD"/>
+
+    <!-- Сателлит 2 -->
+    <circle cx="-58" cy="-14" r="5" fill="#7C3AED"/>
+    <circle cx="-58" cy="-14" r="2.5" fill="#C4B5FD"/>
+
+    <!-- Свечение -->
+    <circle cx="0" cy="0" r="32" fill="none" stroke="#7C3AED" stroke-width="1.5" opacity="0.3">
+      <animate attributeName="r" values="32;40;32" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.3;0.08;0.3" dur="3s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- === ТЕКСТ === -->
+  <text x="210" y="118" font-family="'SF Pro Display', 'Inter', 'Helvetica Neue', Arial, sans-serif"
+    font-size="64" font-weight="700" letter-spacing="8" fill="url(#textGrad)">
+    GRAVITY
+  </text>
+
+  <!-- Подчеркивающая линия -->
+  <line x1="210" y1="135" x2="620" y2="135"
+    stroke="url(#textGrad)" stroke-width="2" stroke-opacity="0.3"/>
+</svg>

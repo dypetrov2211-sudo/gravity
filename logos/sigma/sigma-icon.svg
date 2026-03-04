@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="sigmaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="sigmaGlowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Фоновая форма — скруглённый квадрат -->
+  <rect x="56" y="56" width="400" height="400" rx="80" ry="80"
+    fill="url(#sigmaGrad)"/>
+
+  <!-- Стилизованный символ Σ — геометрический, из чистых линий -->
+  <!-- Верхняя горизонтальная линия -->
+  <line x1="160" y1="150" x2="352" y2="150" stroke="white" stroke-width="24" stroke-linecap="round"/>
+  <!-- Диагональ вниз к центру -->
+  <line x1="160" y1="150" x2="256" y2="256" stroke="white" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Диагональ вниз от центра -->
+  <line x1="256" y1="256" x2="160" y2="362" stroke="white" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Нижняя горизонтальная линия -->
+  <line x1="160" y1="362" x2="352" y2="362" stroke="white" stroke-width="24" stroke-linecap="round"/>
+
+  <!-- Акцентная точка в вершине угла -->
+  <circle cx="256" cy="256" r="8" fill="white" opacity="0.8"/>
+
+  <!-- Тонкое свечение снаружи -->
+  <rect x="56" y="56" width="400" height="400" rx="80" ry="80"
+    fill="none" stroke="url(#sigmaGlowGrad)" stroke-width="3" opacity="0.5">
+    <animate attributeName="opacity" values="0.5;0.2;0.5" dur="2.5s" repeatCount="indefinite"/>
+  </rect>
+</svg>
